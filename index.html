@@ -37,13 +37,17 @@ button.ghost{background:transparent;color:var(--soft);border:2px solid var(--lin
 .wa{background:#1f8f4e}
 .err{color:#c8102e;font-weight:800;margin:10px 0 0;min-height:1em}
 .list{list-style:none;margin:0;padding:0}
-.list li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) 130px 130px;align-items:center;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
 .list li:first-child{border-top:0}
-.who{flex:1 1 160px;font-weight:800;font-size:17px}
-.list .btn,.list button{padding:8px 14px;min-height:44px;font-size:15px}
+.who{font-weight:800;font-size:17px;overflow-wrap:anywhere}
+.list .btn,.list button{width:100%;padding:8px 12px;min-height:44px;font-size:15px;white-space:nowrap}
+.list button{background:transparent;color:var(--pine);border:2px solid var(--pine)}
+.list button.ok{background:var(--gold);color:#2a1416;border-color:var(--gold)}
+@media(max-width:520px){.list li{grid-template-columns:1fr 1fr;padding:14px 0}.who{grid-column:1/-1}}
 .ok{background:var(--gold);color:#2a1416}
 .note{background:light-dark(#fff3d6,#2b2210);border-radius:12px;padding:12px 14px;font-size:15px;margin-top:14px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#result .row button{flex:1 1 140px;padding:10px 12px;font-size:15px}
 /* visão do jogador */
 .player{text-align:center}
 .gift{width:min(260px,70vw);height:auto;display:block;margin:8px auto 0;cursor:pointer}
