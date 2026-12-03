@@ -97,6 +97,8 @@ button.ghost{background:transparent;color:var(--soft);border:2px solid var(--lin
       <button class="ghost" id="redo">Sortear de novo</button>
       <button class="ghost" id="edit">Editar participantes</button>
     </div>
+    <button class="big" id="new">Novo sorteio (outro grupo)</button>
+    <p class="hint" style="text-align:center">Esta lista fica salva só neste aparelho. Mande todos os links antes de começar outro sorteio.</p>
   </div>
 </section>
 
@@ -233,6 +235,16 @@ window.promptCopy=url=>{
 
 $('go').addEventListener('click',draw);
 $('redo').addEventListener('click',()=>{if($('redo').dataset.sure){delete $('redo').dataset.sure;$('redo').textContent='Sortear de novo';draw()}else{$('redo').dataset.sure=1;$('redo').textContent='Confirmar: terá que reenviar todos os links'}});
+$('new').addEventListener('click',()=>{
+  const b=$('new');
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Confirmar: apagar esta lista e começar outro';return}
+  delete b.dataset.sure;b.textContent='Novo sorteio (outro grupo)';
+  const base=$('base').value;
+  store.set('amigo-oculto',{base});
+  $('ev').value='';$('names').value='';$('extra').value='';$('err').textContent='';
+  $('links').innerHTML='';$('setup').hidden=false;$('result').hidden=true;
+  window.scrollTo(0,0);$('ev').focus();
+});
 $('edit').addEventListener('click',()=>{$('setup').hidden=false;$('result').hidden=true});
 
 function route(){
